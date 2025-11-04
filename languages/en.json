@@ -29,5 +29,7 @@
   "HH-SD-ALT-CHARGEN.NamePromptTitle": "Choose a Name",
   "HH-SD-ALT-CHARGEN.NamePromptLabel": "Name",
   "HH-SD-ALT-CHARGEN.NamePromptRoll": "Roll Random Name",
-  "HH-SD-ALT-CHARGEN.NamePromptConfirm": "OK"
+  "HH-SD-ALT-CHARGEN.NamePromptConfirm": "OK",
+  "HH-SD-ALT-CHARGEN.NamePromptAncestryLabel": "Ancestry",
+  "HH-SD-ALT-CHARGEN.NamePromptAncestryRoll": "Roll Random Ancestry"
 }

@@ -53,6 +53,48 @@
   margin-top: 0.5rem;
 }
 
+.hh-sd-chat-summary.is-aborted {
+  border: 2px solid #b91c1c;
+  background: rgba(185, 28, 28, 0.15);
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.hh-sd-chat-summary.is-aborted .SD-box.light {
+  background: rgba(127, 29, 29, 0.7);
+  border-color: #ef4444;
+}
+
+.hh-sd-chat-summary.is-aborted .SD-box.light .header.light {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.hh-sd-chat-summary.is-aborted .SD-box.light .content {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hh-sd-alt-chargen-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+}
+
+.hh-sd-alt-chargen-dialog .flavor {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.hh-sd-alt-chargen-dialog .body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hh-sd-alt-chargen-dialog .body p {
+  margin: 0;
+}
+
 .shadowdark .hh-sd-alt-dialog {
   display: flex;
   flex-direction: column;
@@ -104,6 +146,25 @@
   pointer-events: none;
 }
 
+.hh-sd-summary-value {
+  margin: 0;
+  font-family: "Montserrat-Regular", var(--font-primary);
+}
+
+.hh-sd-summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: "Montserrat-Regular", var(--font-primary);
+}
+
+.hh-sd-summary-list li {
+  margin: 0;
+}
+
 .shadowdark .hh-sd-chat-summary {
   display: flex;
   flex-direction: column;
@@ -114,33 +175,26 @@
   padding: 0.6rem 0.75rem;
 }
 
-.hh-sd-chat-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+.hh-sd-chat-abilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.85rem;
+  row-gap: 0.25rem;
 }
 
-.hh-sd-chat-list li {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
+.hh-sd-chat-abilities .ability {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
   font-family: "Montserrat-Regular", var(--font-primary);
 }
 
-.hh-sd-chat-list .label {
+.hh-sd-chat-abilities .ability .label {
   font-family: "Old Newspaper Font", var(--font-primary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
-.hh-sd-chat-list .separator {
-  opacity: 0.7;
-}
-
-.hh-sd-chat-list .value {
+.hh-sd-chat-abilities .ability .value {
   font-family: var(--font-mono);
 }
