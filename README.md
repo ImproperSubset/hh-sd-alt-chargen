@@ -1,71 +1,39 @@
-![](https://img.shields.io/badge/Foundry-v10-informational)
-<!--- Downloads @ Latest Badge -->
-<!--- replace <user>/<repo> with your username/repository -->
-<!--- ![Latest Release Download Count](https://img.shields.io/github/downloads/<user>/<repo>/latest/module.zip) -->
+# HH SD Alt Chargen
 
-<!--- Forge Bazaar Install % Badge -->
-<!--- replace <your-module-name> with the `name` in your manifest -->
-<!--- ![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2F<your-module-name>&colorB=4aa94a) -->
+Foundry VTT module scaffold for experimenting with an alternate character-generation flow that plugs into the [Shadowdark RPG system](https://github.com/Muttley/foundryvtt-shadowdark). The project name keeps to the shorter “SD” prefix while acknowledging the official game it extends.
 
+## What’s Included
 
-# How to use this Template to create a versioned Release
+- `module.json` already wired for Foundry v13+, with the Shadowdark system declared as a dependency and placeholders for your author details.
+- Minimal JavaScript entry point in `scripts/module.js` and a helper stub in `scripts/lib/lib.js` ready for custom logic.
+- Starter localisation and stylesheet files so UI text and styling can grow alongside the feature work.
+- MIT licence plus lightweight release-action scaffolding inherited from the League template.
 
-1. Open your repository's releases page.
+## Getting Started
 
-![Where to click to open repository releases.](https://user-images.githubusercontent.com/7644614/93409301-9fd25080-f864-11ea-9e0c-bdd09e4418e4.png)
+1. **Update metadata** – Replace the placeholder author/contact fields in `module.json`, bump the version as needed, and adjust the repository URLs once you publish the code.
+2. **Install locally** – Drop or symlink this folder into `Data/modules`, enable it inside a world that runs the Shadowdark system (`shadowdark`), and Foundry will enforce the dependency.
+3. **Prototype features** – Extend the character generator by registering hooks in `scripts/module.js`, factoring shared utilities into `scripts/lib/` as they develop.
+4. **Iterate quickly** – Run Foundry with `--watch` or lean on a browser auto-reload to pick up file changes while you iterate on the generator tweaks.
 
-2. Click "Draft a new release"
+## Repository Layout
 
-![Draft a new release button.](https://user-images.githubusercontent.com/7644614/93409364-c1333c80-f864-11ea-89f1-abfcb18a8d9f.png)
+```
+hh-sd-alt-chargen/
+├── languages/           # Localisation bundles (English stub included)
+├── scripts/             # Main entry module and support library file
+├── styles/              # CSS scaffold for styling tweaks
+├── LICENSE              # MIT licence from the template
+├── README.md            # This guide
+└── module.json          # Foundry manifest configured for SD alt chargen work
+```
 
-3. Fill out the release version as the tag name.
+## Suggested Next Steps
 
-If you want to add details at this stage you can, or you can always come back later and edit them.
+- Define the exact generator changes you plan to implement (new UI, alternative stat arrays, automated roll options, etc.).
+- Hook into Shadowdark-specific sheet or actor events (e.g. `Hooks.on("renderShadowdarkActorSheet", ...)`) to introduce alternate workflows.
+- Expand `languages/en.json` so any new UI strings are localisation-ready.
+- Adopt SCSS or additional build tooling if the character creator overhaul will need richer styling.
+- Publish to a Git repository under your namespace and adapt the included GitHub Action to package releases once you’re ready to distribute.
 
-![Release Creation Form](https://user-images.githubusercontent.com/7644614/93409543-225b1000-f865-11ea-9a19-f1906a724421.png)
-
-4. Hit submit.
-
-5. Wait a few minutes.
-
-A Github Action will run to populate the `module.json` and `module.zip` with the correct urls that you can then use to distribute this release. You can check on its status in the "Actions" tab.
-
-![Actions Tab](https://user-images.githubusercontent.com/7644614/93409820-c1800780-f865-11ea-8c6b-c3792e35e0c8.png)
-
-6. Grab the module.json url from the release's details page.
-
-![image](https://user-images.githubusercontent.com/7644614/93409960-10c63800-f866-11ea-83f6-270cc5d10b71.png)
-
-This `module.json` will only ever point at this release's `module.zip`, making it useful for sharing a specific version for compatibility purposes.
-
-7. You can use the url `https://github.com/<user>/<repo>/releases/latest/download/module.json` to refer to the manifest.
-
-This is the url you want to use to install the module typically, as it will get updated automatically.
-
-# How to List Your Releases on Package Admin
-
-To request a package listing for your first release, go to the [Package Submission Form](https://foundryvtt.com/packages/submit) (accessible via a link at the bottom of the "[Systems and Modules](https://foundryvtt.com/packages/)" page on the Foundry website).
-
-Fill in the form. "Package Name" must match the name in the module manifest.  Package Title will be the display name for the package.  Package URL should be your repo URL.
-![image](https://user-images.githubusercontent.com/36359784/120664263-b49e5500-c482-11eb-9126-af7006389903.png)
-
-
-One of the Foundry staff will typically get back to you with an approval or any further questions within a few days, and give you access to the package admin pages.
-
-Once you have access to the [module admin page](https://foundryvtt.com/admin/packages/package/), you can release a new version by going into the page for your module, scrolling to the bottom, and filling in a new Package Version.
-
-When listing a new version, Version should be the version number you set above, and the Manifest URL should be the manifest __for that specific version__ (do not use /latest/ here).
-![image](https://user-images.githubusercontent.com/36359784/120664346-c4b63480-c482-11eb-9d8b-731b50d70939.png)
-
-> ### :warning: Important :warning:
-> 
-> It is very important that you use the specific release manifest url, and not the `/latest` url here. For more details about why this is important and how Foundry Installs/Updates packages, read [this wiki article](https://foundryvtt.wiki/en/development/guides/releases-and-history).
-
-Clicking "Save" in the bottom right will save the new version, which means that anyone installing your module from within Foundry will get that version, and a post will be generated in the #release-announcements channel on the official Foundry VTT Discord.
-
-
-# FoundryVTT Module
-
-Does something, probably
-
-## Changelog
+Happy hacking!
